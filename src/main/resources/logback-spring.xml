@@ -1,0 +1,46 @@
+<configuration>
+
+    <conversionRule conversionWord="clr" converterClass="org.springframework.boot.logging.logback.ColorConverter" />
+    <conversionRule conversionWord="wex" converterClass="org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter" />
+
+    <property name="CONSOLE_LOG_PATTERN" 
+              value="%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr([%thread]){green} %clr(%-5level) %clr(%logger{36}){cyan} - %msg%n%wex" />
+              
+    <property name="API_LOG_PATTERN" 
+              value="%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){magenta} %clr([%thread]){yellow} %clr(%-5level){magenta} %clr(%logger{36}){magenta} - %msg%n%wex" />
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+            <charset>utf8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Appender for API calls with different colors -->
+    <appender name="API_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${API_LOG_PATTERN}</pattern>
+            <charset>utf8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Root logger -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+    </root>
+
+    <!-- Disable Hibernate SQL and bind parameters logs -->
+    <logger name="org.hibernate.SQL" level="OFF" />
+    <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="OFF" />
+    <logger name="org.hibernate.engine.jdbc.spi.SqlExceptionHelper" level="OFF" />
+
+    <!-- Colorize Spring MVC / DispatcherServlet logs as API calls -->
+    <logger name="org.springframework.web" level="INFO" additivity="false">
+        <appender-ref ref="API_CONSOLE" />
+    </logger>
+
+    <logger name="org.springframework.web.servlet.DispatcherServlet" level="INFO" additivity="false">
+        <appender-ref ref="API_CONSOLE" />
+    </logger>
+
+</configuration>

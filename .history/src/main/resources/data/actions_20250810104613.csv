@@ -1,0 +1,4 @@
+name,description
+ACCOUNT_VIEW,View account details
+ACCOUNT_TRANSFER,Perform account transfers
+USER_MANAGE,Manage users and roles

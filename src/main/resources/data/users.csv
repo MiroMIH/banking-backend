@@ -1,0 +1,5 @@
+username,password,enabled,roles
+superadmin,admin@25,true,SUPER_ADMIN
+john,secret123,true,CUSTOMER
+jane,tellerpass,true,TELLER
+adminuser,adminpass,true,ADMIN

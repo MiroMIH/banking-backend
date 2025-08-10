@@ -1,0 +1,4 @@
+name,description
+CUSTOMER,Standard customer role
+TELLER,Branch teller with transaction permissions
+ADMIN,System administrator with all permissions
